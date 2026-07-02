@@ -1,0 +1,7 @@
+[project]
+name = "data-claude-hub"
+version = "0.1.0"
+description = "Centralized Claude Code launchpad for data teams — agents, skills, hooks, and shared memory"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []

@@ -1,0 +1,6 @@
+.venv/
+.claude/settings.local.json
+.cache/
+
+# Generated per-instance swagger cache (seeded by scripts/check_looker_swagger_drift.py)
+mcp_servers/looker-mcp/cached_swagger.json
