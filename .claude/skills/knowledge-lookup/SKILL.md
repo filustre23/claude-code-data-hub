@@ -1,6 +1,4 @@
----
-description: Find and load the right knowledge-bundle concepts for a topic (targeted retrieval — never bulk-loads the bundle)
----
+Find and load the right knowledge-bundle concepts for a topic (targeted retrieval — never bulk-loads the bundle).
 
 # knowledge-lookup
 
