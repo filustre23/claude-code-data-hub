@@ -5,12 +5,28 @@ Centralized hub for the data team's Claude Code agents, skills, and hooks. Pytho
 ## Setup
 
 1. Fork & clone, then `ln -sf ../../hooks/check_no_secrets.sh .git/hooks/pre-commit`.
-2. Launch `claude` from this directory. The `SessionStart` hook runs `git pull`, first-time-init, and `uv sync`.
-3. Run `/setup-init` to configure your environment, or create `.claude/settings.local.json` (gitignored) with `permissions.additionalDirectories` pointing at your project folders.
-4. Always launch Claude from this repo so skills and hooks load.
-5. Install the auto-updating doc mirrors (one-time, per machine):
+2. Clone the knowledge repo next to this one: `git clone https://github.com/filustre23/data-team-knowledge ../data-team-knowledge`.
+3. Launch `claude` from this directory. The `SessionStart` hook runs `git pull`, first-time-init, and `uv sync`.
+4. Run `/setup-init` to configure your environment, or create `.claude/settings.local.json` (gitignored) with `permissions.additionalDirectories` pointing at your project folders.
+5. Always launch Claude from this repo so skills and hooks load.
+6. Install the auto-updating doc mirrors (one-time, per machine):
    - `/livedocs` — stack docs (dbt, BigQuery, Claude Code, more): `curl -fsSL https://raw.githubusercontent.com/filustre23/data-live-docs/main/install.sh | bash`
    - `/docs` — Claude Code official docs (ericbuess mirror): `curl -fsSL https://raw.githubusercontent.com/ericbuess/claude-code-docs/main/install.sh | bash`
+
+## Knowledge Base (sibling repo)
+
+Domain knowledge lives in [data-team-knowledge](https://github.com/filustre23/data-team-knowledge) —
+an OKF bundle (one markdown file per concept, YAML frontmatter), cloned as a **sibling
+directory** of this repo (Setup step 2). The `@`-import below auto-loads its top-level
+`index.md` (a ~20-line routing table) at session start — no hooks, no sync jobs.
+
+Follow the routing table to a domain `index.md`, then **open only the concepts the task
+needs** (Read/Grep under `../data-team-knowledge/`); never bulk-read the bundle.
+Targeted lookup: `/knowledge-lookup <topic>`. Knowledge = facts about systems and rules;
+behavioral policy (write safety, output rules) stays in this file and always wins over
+bundle content. See `docs/knowledge.md` for the architecture.
+
+@../data-team-knowledge/index.md
 
 ## Tenant Catalog
 
@@ -29,7 +45,7 @@ Optional: add `catalog/<tenant>.yml` files with structural metadata (GCP project
 
 ## Skills
 
-24 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/retrieve-memory` and `/save-memory`. See `docs/skills.md`.
+25 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/knowledge-lookup`, `/retrieve-memory`, and `/save-memory`. See `docs/skills.md`.
 
 ## Memory
 
@@ -46,9 +62,11 @@ See `docs/external-services.md` for auth and MCP server setup.
 
 ## Reference
 
-Files below are imported on demand (not loaded eagerly) — see Anthropic's CLAUDE.md `@`-import support:
+Open these on demand — they are deliberately **not** `@`-imported (`@`-imports load
+eagerly at session start; the only eager import here is the knowledge index above):
 
-- @docs/orchestration.md — sub-agent protocol, leader/reporter/error-coordinator
-- @docs/skills.md — skill discovery and prefix conventions
-- @docs/memory.md — two-tier memory model, consolidation hook
-- @docs/external-services.md — auth + MCP servers
+- `docs/orchestration.md` — sub-agent protocol, leader/reporter/error-coordinator
+- `docs/knowledge.md` — the two-repo knowledge architecture (hub ↔ data-team-knowledge)
+- `docs/skills.md` — skill discovery and prefix conventions
+- `docs/memory.md` — two-tier memory model, consolidation hook
+- `docs/external-services.md` — auth + MCP servers
