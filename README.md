@@ -6,9 +6,10 @@ Centralized Claude Code launchpad for data practitioners. Launch Claude from thi
 
 1. Clone the repo and `cd` into it
 2. Run `ln -sf ../../hooks/check_no_secrets.sh .git/hooks/pre-commit`
-3. Launch `claude`
-4. Approve the shared hooks when prompted
-5. Run `/setup-init` — the interactive wizard will configure your project directories and service authentication (BigQuery, GitHub, Linear, Snowflake)
+3. Clone the knowledge bundle next to it: `git clone https://github.com/filustre23/data-team-knowledge ../data-team-knowledge` (see `docs/knowledge.md`)
+4. Launch `claude`
+5. Approve the shared hooks when prompted
+6. Run `/setup-init` — the interactive wizard will configure your project directories and service authentication (BigQuery, GitHub, Linear, Snowflake)
 
 ## Mental Model
 
@@ -108,6 +109,10 @@ Sub-agent types vs Sub-agent definitions
 memory/
 └── <project>/PROJECT.md     ← Shared project memory (committed)
 hooks/                       ← Hook scripts (uv_auto_add.sh)
+
+../data-team-knowledge/      ← Sibling repo: domain knowledge (OKF bundle).
+                               CLAUDE.md @-imports its index.md at session start;
+                               concepts load on demand. See docs/knowledge.md.
 ```
 
 ## Orchestration Flow

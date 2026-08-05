@@ -62,10 +62,11 @@ See `docs/external-services.md` for auth and MCP server setup.
 
 ## Reference
 
-Files below are imported on demand (not loaded eagerly) — see Anthropic's CLAUDE.md `@`-import support:
+Open these on demand — they are deliberately **not** `@`-imported (`@`-imports load
+eagerly at session start; the only eager import here is the knowledge index above):
 
-- @docs/orchestration.md — sub-agent protocol, leader/reporter/error-coordinator
-- @docs/knowledge.md — the two-repo knowledge architecture (hub ↔ data-team-knowledge)
-- @docs/skills.md — skill discovery and prefix conventions
-- @docs/memory.md — two-tier memory model, consolidation hook
-- @docs/external-services.md — auth + MCP servers
+- `docs/orchestration.md` — sub-agent protocol, leader/reporter/error-coordinator
+- `docs/knowledge.md` — the two-repo knowledge architecture (hub ↔ data-team-knowledge)
+- `docs/skills.md` — skill discovery and prefix conventions
+- `docs/memory.md` — two-tier memory model, consolidation hook
+- `docs/external-services.md` — auth + MCP servers
