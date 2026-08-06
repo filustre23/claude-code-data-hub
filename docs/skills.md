@@ -6,12 +6,21 @@ Skills live in `.claude/skills/` as slash commands. Each skill is a directory co
 
 - `connection-` — External service access (BigQuery, Snowflake, GitHub, Linear, FHIR, Looker)
 - `looker-` — Looker BI conventions (dashboards, LookML) applied through the Looker MCP
+- `dbt-` — dbt operations (`dbt-run`, `dbt-admin`) and the binding `dbt-sql-conventions` style guide
 - `data-` — Query and analyze data (EDA, run queries, check freshness, browse catalog)
 - `model-` — Work on transformation models (document, scaffold, run, research, lineage, metrics)
 - `setup-` — Environment setup (init wizard)
 - `workflow-` — Orchestration and workflows (notebooks, troubleshoot pipelines)
 
-Two memory skills (`/retrieve-memory`, `/save-memory`) live at the root of `.claude/skills/` since they cross-cut all prefixes.
+Three cross-cutting skills (`/knowledge-lookup`, `/retrieve-memory`, `/save-memory`) live at the root of `.claude/skills/` since they cross-cut all prefixes.
+
+## Conventions skills
+
+`dbt-sql-conventions` and `looker-*-conventions` are **binding style guides**, not
+optional helpers: the matching agent must apply them to everything it writes or
+reviews. The analytics-engineer preloads `dbt-sql-conventions` through its `skills`
+frontmatter, so its Ten Rules are in context before any SQL is written; heavier
+material stays in the skill's `references/` files, loaded per task.
 
 ## How sub-agents discover skills
 

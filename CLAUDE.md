@@ -45,7 +45,7 @@ Optional: add `catalog/<tenant>.yml` files with structural metadata (GCP project
 
 ## Skills
 
-25 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/knowledge-lookup`, `/retrieve-memory`, and `/save-memory`. See `docs/skills.md`.
+26 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/knowledge-lookup`, `/retrieve-memory`, and `/save-memory`. See `docs/skills.md`. Conventions skills (`dbt-sql-conventions`, `looker-*-conventions`) are binding for the matching agents — the analytics-engineer preloads `dbt-sql-conventions` via its `skills` frontmatter.
 
 ## Memory
 

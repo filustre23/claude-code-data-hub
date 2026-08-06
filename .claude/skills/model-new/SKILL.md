@@ -13,6 +13,8 @@ Use when the user asks to create or scaffold a new dbt model in any layer (stagi
    - Naming conventions (prefix like `stg_`, `int_`, `prod_`)
    - Common patterns (source references, variable usage, deleted record filtering)
    - Test patterns (unique, not_null, recency, custom)
+   - If the layer is empty or patterns conflict, fall back to the `dbt-sql-conventions`
+     skill — its Ten Rules are the house defaults for new code.
 
 4. **Create the model file** in the correct directory:
    - dbt: `models/<layer>/<model_name>.sql` with config block matching conventions
