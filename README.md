@@ -2,6 +2,42 @@
 
 Centralized Claude Code launchpad for data practitioners. Launch Claude from this repo and work on your projects via `additionalDirectories`.
 
+## Context Discipline
+
+A hub like this can easily poison every session by front-loading everything it knows.
+This repo is built the opposite way: **the default state of everything is referenced,
+not loaded** — the session starts near-empty and each token has to be earned by an
+actual task.
+
+What the main session holds at startup: `CLAUDE.md`, one ~20-line knowledge index, and
+one-line skill descriptions. Everything else is a pointer.
+
+- **Exactly one eager import.** `CLAUDE.md` `@`-imports only the knowledge bundle's
+  top-level `index.md` — a routing table, not content. Domain indexes load when a task
+  follows a route; concepts (30–80 lines each) load one at a time after that. Bulk
+  reference content (`semantic-layer/`) is deliberately unrouted — reachable only by
+  `/knowledge-lookup` grepping frontmatter, so it can grow without costing a token.
+- **Skills are one-line ads until invoked.** At startup the model sees each skill's
+  name and first-line description only — that's why CI fails any `SKILL.md` that
+  doesn't open with a plain-text description. The body loads when the skill is
+  invoked, and heavier material lives in `references/` files inside the skill dir,
+  loaded later still (see `looker-*-conventions` for the pattern).
+- **Agents read in their own windows.** `AGENT.md` prompts never enter the main
+  session. Sub-agents do the file-dump work — reading schemas, logs, query results —
+  inside their own context and return conclusions, so a 50-file investigation costs
+  the main thread a paragraph (see Orchestration Flow below).
+- **Docs are pointers.** The Reference list in `CLAUDE.md` is plain paths, opened on
+  demand — deliberately *not* `@`-imported, since `@`-imports load eagerly.
+- **Memory is opt-in.** `autoMemoryEnabled: false`; `/retrieve-memory <project>` loads
+  one project's file when you ask, not every project's history always.
+- **Hooks run out-of-band.** Session-start work (git pull, `uv sync`, init checks)
+  happens in shell; successful hook output goes to logs, not into the conversation.
+- **The statusline keeps you honest.** It shows context used/remaining, so bloat is
+  visible the moment it starts instead of when the session degrades.
+
+The test of the design: ask one claims question and watch what loads — the index was
+already there, one domain index, one or two concepts. Everything else stayed on disk.
+
 ## Quick Start
 
 1. Clone the repo and `cd` into it
@@ -114,42 +150,6 @@ hooks/                       ← Hook scripts (uv_auto_add.sh)
                                CLAUDE.md @-imports its index.md at session start;
                                concepts load on demand. See docs/knowledge.md.
 ```
-
-## Context Discipline
-
-A hub like this can easily poison every session by front-loading everything it knows.
-This repo is built the opposite way: **the default state of everything is referenced,
-not loaded** — the session starts near-empty and each token has to be earned by an
-actual task.
-
-What the main session holds at startup: `CLAUDE.md`, one ~20-line knowledge index, and
-one-line skill descriptions. Everything else is a pointer.
-
-- **Exactly one eager import.** `CLAUDE.md` `@`-imports only the knowledge bundle's
-  top-level `index.md` — a routing table, not content. Domain indexes load when a task
-  follows a route; concepts (30–80 lines each) load one at a time after that. Bulk
-  reference content (`semantic-layer/`) is deliberately unrouted — reachable only by
-  `/knowledge-lookup` grepping frontmatter, so it can grow without costing a token.
-- **Skills are one-line ads until invoked.** At startup the model sees each skill's
-  name and first-line description only — that's why CI fails any `SKILL.md` that
-  doesn't open with a plain-text description. The body loads when the skill is
-  invoked, and heavier material lives in `references/` files inside the skill dir,
-  loaded later still (see `looker-*-conventions` for the pattern).
-- **Agents read in their own windows.** `AGENT.md` prompts never enter the main
-  session. Sub-agents do the file-dump work — reading schemas, logs, query results —
-  inside their own context and return conclusions, so a 50-file investigation costs
-  the main thread a paragraph (see Orchestration Flow below).
-- **Docs are pointers.** The Reference list in `CLAUDE.md` is plain paths, opened on
-  demand — deliberately *not* `@`-imported, since `@`-imports load eagerly.
-- **Memory is opt-in.** `autoMemoryEnabled: false`; `/retrieve-memory <project>` loads
-  one project's file when you ask, not every project's history always.
-- **Hooks run out-of-band.** Session-start work (git pull, `uv sync`, init checks)
-  happens in shell; successful hook output goes to logs, not into the conversation.
-- **The statusline keeps you honest.** It shows context used/remaining, so bloat is
-  visible the moment it starts instead of when the session degrades.
-
-The test of the design: ask one claims question and watch what loads — the index was
-already there, one domain index, one or two concepts. Everything else stayed on disk.
 
 ## Orchestration Flow
 
