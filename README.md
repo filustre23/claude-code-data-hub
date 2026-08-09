@@ -86,6 +86,41 @@ agents stop suggesting it while history stays in git. The bundle side of this lo
 (concept anatomy, provenance fields, the validator) is documented in
 [data-team-knowledge's README](https://github.com/filustre23/data-team-knowledge#how-knowledge-stays-current).
 
+## Anatomy of a Concept
+
+What actually enters a session when knowledge loads — one file per concept, formatted
+so the session can judge it from a grep hit and read it in one gulp:
+
+```
+../data-team-knowledge/claims-analytics/timely-filing-gate.md
+┌──────────────────────────────────────────────────┐
+│ ---                                              │
+│ type: Business Rule    ← one of the known types  │ ─┐
+│ title: Timely-filing gate                        │  │ the grep surface —
+│ description: one sentence to judge relevance     │  │ /knowledge-lookup
+│ tags: [eligibility, denial]                      │  │ matches here without
+│ timestamp: 2026-08-05  ← last substantive update │  │ opening the file
+│ status: active                                   │ ─┘
+│ ---                                              │
+│                                                  │
+│ # Timely-filing gate                             │ ─┐
+│                                                  │  │ the payload —
+│ 30–80 lines: the rule, its exceptions, the       │  │ small enough that
+│ landmines, cross-linked with relative links:     │  │ opening the wrong
+│ [denial-taxonomy](denial-taxonomy.md)            │  │ concept costs ~nothing
+│                                                  │ ─┘
+└──────────────────────────────────────────────────┘
+        ▲
+        └─ routed from claims-analytics/index.md — a "load this when…"
+           row per concept; the bundle's validator fails any file
+           no index routes to
+```
+
+This shape is what makes the Context Discipline numbers work: the frontmatter lets
+`/knowledge-lookup` shortlist concepts without loading them, and the 30–80-line payload
+keeps every wrong guess cheap. Authoring rules live in the bundle's
+[CONVENTIONS.md](https://github.com/filustre23/data-team-knowledge/blob/main/CONVENTIONS.md).
+
 ## Quick Start
 
 1. Clone the repo and `cd` into it
