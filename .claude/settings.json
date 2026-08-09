@@ -56,6 +56,23 @@
             "command": "bash hooks/block_prod_ddl.sh",
             "timeout": 5,
             "statusMessage": "Checking for prod DDL..."
+          },
+          {
+            "type": "command",
+            "command": "bash hooks/bash_safety_guard.sh",
+            "timeout": 5,
+            "statusMessage": "Checking command safety..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/block_analysis_writes.sh",
+            "timeout": 5,
+            "statusMessage": "Checking file write location..."
           }
         ]
       }
