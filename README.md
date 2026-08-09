@@ -39,6 +39,53 @@ one-line skill descriptions. Everything else is a pointer.
 The test of the design: ask one claims question and watch what loads — the index was
 already there, one domain index, one or two concepts. Everything else stayed on disk.
 
+## How Knowledge Stays Current
+
+Context discipline only pays off if what loads is *true*. The knowledge bundle stays
+fresh through two lanes into the same gate — humans editing what they touch, and a
+sync agent sweeping the sources of drift — with CI and a human review between every
+change and `main`:
+
+```
+                     the sync agent's periodic sweep
+  ┌────────────────────────────────────────────────────────────────┐
+  │  dbt repo                BigQuery                 merged PRs / │
+  │  model changes since     INFORMATION_SCHEMA       tickets since│
+  │  the last sweep          schema probes (hashed)   the last     │
+  │                          vs the stored state      sweep        │
+  └───────────────┬─────────────────┬────────────────────┬─────────┘
+                  └─────────────────┼────────────────────┘
+                                    ▼
+                     anything drift? draft concepts from
+                     the evidence — every draft carries
+                     status: draft, generated:, sources:
+       humans                       │
+  add / fix / "prune                │
+  as you touch"                     │
+        │ PR                        │ weekly PR
+        ▼                           ▼
+  ┌──────────────────────────────────────────────────────┐
+  │       CI — data-team-knowledge validate_okf.py       │
+  │  frontmatter · known types · duplicate type+title    │
+  │  broken relative links · orphaned concepts           │
+  └──────────────────────────┬───────────────────────────┘
+                             │ human review + merge
+                             │ (drafts promoted: drop `draft`,
+                             │  add `verified:` — never self-verified)
+                             ▼
+                data-team-knowledge  main
+                             │ git pull in the sibling clone
+                             ▼
+        hub sessions @-import index.md → read fresh concepts
+```
+
+The sweep never merges its own work: the agent's ceiling is *opening* the weekly PR,
+and its drafts are quarantined by `status: draft` until a human promotes them. Dead
+knowledge exits the same way it entered — marked `status: decommissioned` in a PR, so
+agents stop suggesting it while history stays in git. The bundle side of this loop
+(concept anatomy, provenance fields, the validator) is documented in
+[data-team-knowledge's README](https://github.com/filustre23/data-team-knowledge#how-knowledge-stays-current).
+
 ## Quick Start
 
 1. Clone the repo and `cd` into it
