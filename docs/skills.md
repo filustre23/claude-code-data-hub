@@ -8,7 +8,7 @@ Skills live in `.claude/skills/` as slash commands. Each skill is a directory co
 - `looker-` — Looker BI conventions (dashboards, LookML) applied through the Looker MCP
 - `dbt-` — dbt operations (`dbt-run`, `dbt-admin`) and the binding `dbt-sql-conventions` style guide
 - `data-` — Query and analyze data (EDA, run queries, check freshness, browse catalog)
-- `model-` — Work on transformation models (document, scaffold, run, research, lineage, metrics)
+- `model-` — Work on transformation models (explain, document, scaffold, run, research, lineage, metrics)
 - `setup-` — Environment setup (init wizard)
 - `workflow-` — Orchestration and workflows (notebooks, troubleshoot pipelines)
 

@@ -14,9 +14,10 @@ one-line skill descriptions. Everything else is a pointer.
 
 - **Exactly one eager import.** `CLAUDE.md` `@`-imports only the knowledge bundle's
   top-level `index.md` — a routing table, not content. Domain indexes load when a task
-  follows a route; concepts (30–80 lines each) load one at a time after that. Bulk
-  reference content (`semantic-layer/`) is deliberately unrouted — reachable only by
-  `/knowledge-lookup` grepping frontmatter, so it can grow without costing a token.
+  follows a route; concepts (30–80 lines each) load one at a time after that. Dead
+  knowledge stays marked, not loaded — decommissioned content (see the bundle's
+  `semantic-layer/` marker) collapses to a `status: decommissioned` stub, so agents
+  stop suggesting it at zero context cost.
 - **Skills are one-line ads until invoked.** At startup the model sees each skill's
   name and first-line description only — that's why CI fails any `SKILL.md` that
   doesn't open with a plain-text description. The body loads when the skill is

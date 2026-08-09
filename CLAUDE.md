@@ -45,11 +45,28 @@ Optional: add `catalog/<tenant>.yml` files with structural metadata (GCP project
 
 ## Skills
 
-26 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/knowledge-lookup`, `/retrieve-memory`, and `/save-memory`. See `docs/skills.md`. Conventions skills (`dbt-sql-conventions`, `looker-*-conventions`) are binding for the matching agents — the analytics-engineer preloads `dbt-sql-conventions` via its `skills` frontmatter.
+28 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/knowledge-lookup`, `/retrieve-memory`, and `/save-memory`. See `docs/skills.md`. Conventions skills (`dbt-sql-conventions`, `looker-*-conventions`) are binding for the matching agents — the analytics-engineer preloads `dbt-sql-conventions` via its `skills` frontmatter.
 
 ## Memory
 
 Two-tier (personal + shared). `/retrieve-memory <project>` and `/save-memory <project>`. SessionEnd hook proposes append-only diffs. See `docs/memory.md`.
+
+## Output Policy
+
+**Analysis output (reports, CSVs, logs) must NOT be written to this repo.** Write to
+`~/Documents/analysis/<project>/` or `/tmp/`. A `PreToolUse` hook
+(`hooks/block_analysis_writes.sh`) blocks `validation_*`, `*_report.*`, `*_results.*`,
+`analysis_*`, `*.log` in this repo.
+
+## Bash Timeout
+
+Use `timeout: 600000` (10 min) for any DB query or data export (`bq query`, `dbt run`,
+query scripts).
+
+## Compaction
+
+Preserve: the task list, file paths being modified, and warehouse routing decisions
+(BigQuery vs Snowflake, and which tenant/dataset).
 
 ## External Services
 

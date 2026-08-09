@@ -14,7 +14,7 @@ claude-code-data-hub/                      data-team-knowledge/
   .claude/skills/knowledge-lookup/                    ├─ claims-analytics/index.md   (on demand)
   .claude/settings.json                               │    └─ timely-filing-gate.md  (per task)
     └─ additionalDirectories:                         ├─ platform/index.md
-       ["../data-team-knowledge"]                     └─ semantic-layer/  (grep-discovered)
+       ["../data-team-knowledge"]                     └─ semantic-layer/  (decommissioned marker)
 ```
 
 Three levels of progressive disclosure:
@@ -27,8 +27,9 @@ Three levels of progressive disclosure:
 2. **Per task** — the agent follows the routing table to a domain `index.md`, then
    opens only the 1–3 concepts (30–80 lines each) the task needs.
 3. **Targeted lookup** — `/knowledge-lookup <topic>` greps frontmatter
-   (`title`/`description`/`tags`) across the bundle and loads the top matches. Bulk
-   reference content (`semantic-layer/`) is *only* reachable this way, by design.
+   (`title`/`description`/`tags`) across the bundle and loads the top matches.
+   Decommissioned content (e.g. `semantic-layer/`) surfaces only as a
+   `status: decommissioned` marker, so lookups steer away from it.
 
 ## Why a separate repo
 
