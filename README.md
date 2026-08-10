@@ -84,7 +84,10 @@ and its drafts are quarantined by `status: draft` until a human promotes them. D
 knowledge exits the same way it entered — marked `status: decommissioned` in a PR, so
 agents stop suggesting it while history stays in git. The bundle side of this loop
 (concept anatomy, provenance fields, the validator) is documented in
-[data-team-knowledge's README](https://github.com/filustre23/data-team-knowledge#how-knowledge-stays-current).
+[data-team-knowledge's README](https://github.com/filustre23/data-team-knowledge#how-knowledge-stays-current),
+and the sweep's two LLM prompts — the per-concept staleness review and the
+new-concept drafting pass — are versioned in the bundle's
+[`tools/sync-agent/`](https://github.com/filustre23/data-team-knowledge/tree/main/tools/sync-agent).
 
 ## Anatomy of a Concept
 
