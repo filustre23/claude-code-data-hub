@@ -1,7 +1,9 @@
 ---
 name: connection-zephyr
 description: "Connect to Zephyr Squad Cloud (test management in Jira) to read, create, and load test cases, folders, and test steps via the v2 REST API."
+argument-hint: [GET|POST|PUT] [path] [params]
 requires: [zephyr]
+allowed-tools: Bash(uv run python scripts/zephyr_client.py GET *)
 ---
 
 Connect to **Zephyr Squad Cloud** (the `com.thed.zephyr.je` app in Jira) to read and create

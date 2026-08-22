@@ -1,7 +1,12 @@
 ---
 name: pipeline-health-check
-description: "Read-only health check across a data pipeline's moving parts: the orchestrating workflow, transformation repos, container jobs and services, schedulers, and warehouse output freshness. Reports status only — never fixes, restarts, or deploys."
+description: "Read-only health check across a pipeline: orchestrating workflow, transformation repos, jobs, services, schedulers, and output freshness. Reports status only, never fixes."
+argument-hint: [chain|transforms|jobs|services|schedulers|freshness|<name>]
 requires: [bigquery]
+context: fork
+agent: Explore
+background: false
+allowed-tools: Bash(gcloud run jobs executions list*) Bash(gcloud run services list*) Bash(gcloud scheduler jobs list*) Bash(gcloud workflows executions list*) Bash(bq query *) Bash(bq show *)
 ---
 
 # Pipeline health check

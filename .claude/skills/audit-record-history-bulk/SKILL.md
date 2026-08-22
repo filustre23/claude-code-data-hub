@@ -1,7 +1,9 @@
 ---
 name: audit-record-history-bulk
-description: "Cohort version of audit-record-history: takes a list of ids (or a query that returns them) and returns each record's ORIGINAL decision reason from the SCD Type 2 history table, plus the distribution across the cohort. Use for any fallout, tracker-tab, or spreadsheet cohort investigation before reading upstream signal columns."
+description: "Cohort version of audit-record-history: each id's original decision reason plus the distribution across the cohort. Use for fallout, tracker-tab, or spreadsheet investigations."
+argument-hint: [ids | file | sql-query]
 requires: [bigquery]
+allowed-tools: Bash(bq query *)
 ---
 
 # Audit record history (bulk) — cohort verdicts, first

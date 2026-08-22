@@ -1,6 +1,7 @@
 ---
 name: model-run
 description: "Use when the user asks to run or build a dbt model with the correct target, vars, and selector flags."
+argument-hint: [selector] [--target <t>]
 ---
 
 ## Instructions

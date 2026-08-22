@@ -1,7 +1,9 @@
 ---
 name: review-data-change
 description: "Run a full data-pipeline change review end-to-end in this session: code diff, row-count delta, downstream impact map, and a QA verdict. Accepts a ticket id, PR/MR URL, branch name, or 'local'."
+argument-hint: [ticket | PR/MR url | branch | local]
 requires: [bigquery]
+disable-model-invocation: true
 ---
 
 # Review a data change, end to end

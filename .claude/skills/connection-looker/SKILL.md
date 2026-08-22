@@ -1,6 +1,7 @@
 ---
 name: connection-looker
 description: "Use when the user asks to inspect, query, or update Looker dashboards, looks, or queries via the Looker API."
+argument-hint: [action] [args]
 requires: [looker]
 ---
 

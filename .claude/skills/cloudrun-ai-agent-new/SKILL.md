@@ -1,6 +1,8 @@
 ---
 name: cloudrun-ai-agent-new
 description: "Scaffold a new LLM agent that runs on Cloud Run and is called from the warehouse as a BigQuery remote function."
+argument-hint: [agent-name] [purpose]
+disable-model-invocation: true
 ---
 
 # Scaffold a Cloud Run AI agent

@@ -1,6 +1,6 @@
 ---
 name: dbt-sql-conventions
-description: "Use whenever writing, reviewing, or scaffolding dbt models or analytics SQL — the binding SQL/dbt conventions (layers, naming, style, testing). Binding, not advisory; load BEFORE writing the first line of SQL."
+description: "Binding SQL and dbt conventions — layers, naming, style, testing. Load BEFORE writing or reviewing the first line of analytics SQL."
 ---
 
 # dbt-sql-conventions

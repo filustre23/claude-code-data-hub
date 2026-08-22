@@ -1,7 +1,9 @@
 ---
 name: workflow-pr-review
 description: "Review a GitLab MR / GitHub PR for bugs and secrets."
+argument-hint: [PR/MR url | number | branch]
 requires: [gitlab]
+allowed-tools: Bash(gh pr view *) Bash(gh pr diff *) Bash(glab mr view *) Bash(glab mr diff *) Bash(git diff *)
 ---
 
 Review a pull/merge request the way Claude Code's multi-agent Code Review does: fan

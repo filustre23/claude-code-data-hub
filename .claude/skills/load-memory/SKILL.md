@@ -1,6 +1,7 @@
 ---
 name: load-memory
-description: "Load project memory into the current session."
+description: "Load saved project memory into this session. Lists every project across the shared and personal tiers and loads the ones you pick."
+argument-hint: [project]
 ---
 
 Load project memory into the current session. Lists available projects from the shared and personal memory directories and lets the user choose which to load.

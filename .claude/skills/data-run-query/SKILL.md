@@ -1,7 +1,9 @@
 ---
 name: data-run-query
-description: "Use when the user asks any question that needs a SQL answer against the warehouse — natural language or raw SQL, BigQuery or Snowflake (auto-detected). The default workhorse for data questions."
+description: "Answer any question that needs SQL against the warehouse — natural language or raw SQL, BigQuery or Snowflake. The default workhorse for data questions."
+argument-hint: [target] [sql | question]
 requires: [bigquery]
+allowed-tools: Bash(bq query *)
 ---
 
 ## Instructions

@@ -1,6 +1,8 @@
 ---
 name: workflow-troubleshoot-pipeline
 description: "Use when the user asks why a CI/CD pipeline failed, wants triage on the latest run, or needs help fixing a deploy. Pulls matching runbooks/post-mortems from the KB."
+argument-hint: [pipeline | run-id]
+allowed-tools: Bash(gh run list *) Bash(gh run view *) Bash(glab ci list*) Bash(glab ci view*)
 ---
 
 ## Instructions

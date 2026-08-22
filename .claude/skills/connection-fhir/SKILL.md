@@ -1,7 +1,9 @@
 ---
 name: connection-fhir
 description: "Use when the user asks to search, read, or pull resources from the GCP Healthcare API FHIR Store. Uses `curl` + `gcloud` auth."
+argument-hint: [resource] [search-params]
 requires: [fhir]
+allowed-tools: Bash(gcloud auth print-access-token)
 ---
 
 ## Instructions

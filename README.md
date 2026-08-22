@@ -288,6 +288,10 @@ Skills are the point of this repo — a new one is a directory and a `SKILL.md`.
 `.claude/skills/`. CI validates frontmatter, service declarations, and shell scripts:
 
 ```bash
-bash tests/test_frontmatter.sh
-bash tests/test_integrity.sh
+bash tests/test_frontmatter.sh     # name/description frontmatter on every skill
+bash tests/test_integrity.sh       # hook, script, and service wiring
+bash tests/test_listing_budget.sh  # the startup skill listing still fits its budget
 ```
+
+Skills that encode a discipline, or that must refuse something, also carry an
+`evals/evals.json` suite — see [`docs/evals.md`](docs/evals.md).

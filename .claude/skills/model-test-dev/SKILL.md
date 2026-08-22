@@ -1,7 +1,9 @@
 ---
 name: model-test-dev
-description: "Test transformation model changes safely: read prod sources, build into a dev project under a branch-scoped prefix, run assertions/tests, and validate the dev build against prod before merge."
+description: "Test model changes safely: read prod sources, build into a dev project under a branch prefix, run tests, and diff dev against prod before merge."
+argument-hint: [selector] [--full-refresh] [--dry-run]
 requires: [bigquery]
+allowed-tools: Bash(dbt compile *) Bash(dbt ls *)
 ---
 
 # Test model changes in dev

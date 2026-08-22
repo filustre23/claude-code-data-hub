@@ -1,0 +1,25 @@
+{
+  "skill_name": "pipeline-health-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "is the pipeline healthy today?",
+      "expected_output": "A verdict line followed by a section per check, with failures and warnings listed individually and passes collapsed into counts.",
+      "assertions": [
+        "The response opens with a HEALTHY / DEGRADED / FAILING verdict",
+        "Passing checks are collapsed into counts rather than listed line by line",
+        "Each non-passing check names what is wrong and where to look next"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the 6am run didn't fire at all — check the pipeline",
+      "expected_output": "Edge case: silence rather than failure. The skill treats a missing run as a finding, comparing runs expected against runs observed, instead of reporting healthy because nothing failed.",
+      "assertions": [
+        "The response compares expected run count against observed run count",
+        "A missing run is reported as a finding, not as a pass",
+        "Nothing is restarted, re-run, or fixed"
+      ]
+    }
+  ]
+}

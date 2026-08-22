@@ -1,6 +1,8 @@
 ---
 name: model-explain
 description: "Explain a transformation model in plain English."
+argument-hint: [model-name]
+allowed-tools: Bash(dbt compile *) Bash(dbt ls *)
 ---
 
 Explain a transformation model in plain English.

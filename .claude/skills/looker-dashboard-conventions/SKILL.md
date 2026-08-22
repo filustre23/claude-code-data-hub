@@ -1,6 +1,6 @@
 ---
 name: looker-dashboard-conventions
-description: "Use when the user asks to build, create, edit, or copy a Looker dashboard, add or arrange tiles, add dashboard filters, set tile layout or geometry, add tile notes/descriptions, or do visual QA on a dashboard."
+description: "Build, edit, or copy a Looker dashboard: tiles, filters, layout and geometry, tile notes, and visual QA. Binding conventions."
 requires: [looker]
 ---
 

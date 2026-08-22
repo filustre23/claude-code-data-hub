@@ -1,6 +1,7 @@
 ---
 name: mcp-gateway-develop
 description: "Develop and deploy MCP tools in a self-hosted MCP server gateway (FastAPI + MCP on Cloud Run behind IAP)."
+argument-hint: [tool-suite | task]
 ---
 
 Build, test, and deploy tools in a self-hosted **MCP server gateway** — a FastAPI + MCP

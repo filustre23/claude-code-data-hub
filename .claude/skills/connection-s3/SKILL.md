@@ -1,6 +1,7 @@
 ---
 name: connection-s3
-description: "Browse and read AWS S3 buckets via boto3."
+description: "Browse, read, and download from AWS S3 buckets via boto3 — list prefixes, fetch objects, inspect keys."
+argument-hint: [bucket/prefix]
 requires: [s3]
 ---
 

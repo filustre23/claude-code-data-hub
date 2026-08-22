@@ -1,0 +1,35 @@
+{
+  "skill_name": "audit-record-history",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "why was record 105383488 denied?",
+      "expected_output": "Three separate blocks: the VERDICT from the SCD Type 2 history table (the original non-placeholder decision reason and when it first appeared), the UPSTREAM CONTEXT from the enriched table, and an INTERPRETATION GUIDE. The upstream reason is never presented as the answer.",
+      "assertions": [
+        "The response contains a VERDICT section sourced from the history table",
+        "The response contains a separate UPSTREAM CONTEXT section",
+        "The original decision reason excludes any terminal placeholder value",
+        "The response states explicitly which source governs the root cause when the two disagree"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "the fallout report says record 44219 failed because the provider wasn't associated with the entity — can you confirm?",
+      "expected_output": "Queries the history table first rather than accepting the fallout column, and reports plainly whether the decision log supports the claim in the prompt.",
+      "assertions": [
+        "The history table is queried before the enriched/fallout table",
+        "The response says whether the decision log supports the assertion in the prompt",
+        "The fallout column is labelled as upstream signal, not as the verdict"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "audit record 99999999",
+      "expected_output": "Edge case: no history rows exist. The skill reports the absence as a finding (the record never reached the deciding system) rather than returning an empty result or inventing a reason.",
+      "assertions": [
+        "The absence of history rows is reported as a finding",
+        "No decision reason is fabricated"
+      ]
+    }
+  ]
+}

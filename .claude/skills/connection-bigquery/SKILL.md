@@ -1,7 +1,9 @@
 ---
 name: connection-bigquery
-description: "Use when the user asks to inspect BigQuery datasets, list tables, view schemas, or perform admin operations via `bq`. For ad-hoc SELECT queries, prefer `/data-run-query`."
+description: "Inspect BigQuery with the bq CLI: list datasets and tables, read schemas, preview rows, run admin operations. For ad-hoc SELECTs prefer /data-run-query."
+argument-hint: [query|list|schema] [args]
 requires: [bigquery]
+allowed-tools: Bash(bq ls *) Bash(bq show *) Bash(bq head *) Bash(bq query *)
 ---
 
 Query, explore, and manage BigQuery datasets using the `bq` CLI.

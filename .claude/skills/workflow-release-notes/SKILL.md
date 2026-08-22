@@ -1,6 +1,8 @@
 ---
 name: workflow-release-notes
 description: "Generate release notes from recent git changes."
+argument-hint: [since-ref]
+allowed-tools: Bash(git log *) Bash(git diff *) Bash(git tag *)
 ---
 
 # /workflow-release-notes

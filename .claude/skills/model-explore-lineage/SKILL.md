@@ -1,6 +1,11 @@
 ---
 name: model-explore-lineage
 description: "Trace a model's upstream and downstream lineage."
+argument-hint: [model-name]
+context: fork
+agent: Explore
+background: false
+allowed-tools: Bash(dbt ls *) Bash(dbt compile *)
 ---
 
 Trace a model's full lineage — upstream and downstream.

@@ -1,7 +1,9 @@
 ---
 name: audit-record-history
-description: "Audit one record's decision timeline from an SCD Type 2 history table, keeping the authoritative verdict strictly separate from upstream signal fields. Use for 'why was this record denied/rejected/flagged' or any investigation that starts with a single ID."
+description: "Why was this record denied, rejected, or flagged? Audits one id's decision timeline from the SCD Type 2 history table, keeping the verdict separate from upstream signals."
+argument-hint: [record-id]
 requires: [bigquery]
+allowed-tools: Bash(bq query *)
 ---
 
 # Audit record history — the authoritative verdict, first
