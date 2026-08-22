@@ -1,4 +1,7 @@
-Use when the user asks to create or scaffold a new dbt model in any layer (staging, intermediate, core, mart).
+---
+name: model-new
+description: "Use when the user asks to create or scaffold a new dbt model in any layer (staging, intermediate, core, mart)."
+---
 
 ## Instructions
 

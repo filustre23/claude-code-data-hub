@@ -3,32 +3,40 @@
 Context that should survive across Claude Code sessions. Two tiers:
 
 | Tier | Path | Git | Use for |
-|------|------|-----|---------|
+|---|---|---|---|
 | **Shared** | `memory/<project>/PROJECT.md` (this dir) | Committed | Team-wide context — architecture, key models, gotchas, contacts |
-| **Personal** | `~/.claude/projects/.../memory/<project>/` | Gitignored (local only) | PHI-adjacent notes, personal preferences, anything sensitive |
+| **Personal** | `$PERSONAL_MEMORY_DIR/<project>/PROJECT.md` (default `~/Documents/memory`) | Outside the repo | Personal preferences, sensitive notes, anything that shouldn't be shared |
 
-## Skills
+## Loading
 
-- `/retrieve-memory <project>` — load both tiers + recent KB Q&A.
-- `/save-memory <project>` — append-only write, prompts shared-vs-personal, PHI scrub before writing to shared.
+`/load-memory` lists every project across both tiers and loads the ones you pick.
 
-## Auto-consolidation
+Memory is **opt-in**. A `SessionStart` hook counts the available files and reports the
+number; it never loads them. Nothing enters context until you ask for it, which is the
+whole point — a hub that silently replayed every project's history into every session
+would be worse than having no memory at all.
 
-A `SessionEnd` hook (`hooks/memory_consolidate.sh`) runs at session close. It examines the transcript, proposes append-only diffs to the relevant `memory/<project>/PROJECT.md`, and prints them for review. The hook is **append-only** — never overwrites, never deletes. The user manually `git add`s after reviewing.
+`autoMemoryEnabled` is `false` for the same reason.
 
-`autoMemoryEnabled` is `false` by default — the team prefers review-gated consolidation over Anthropic's full auto-memory.
+## Writing
 
-## PHI guardrails
+Ask the session to save memory when something is worth keeping. It will ask which tier —
+default to personal, and promote to shared only when the whole team benefits. Memory files
+are created only when you explicitly ask for one.
 
-The hook (and `/save-memory`) regex-scan proposed shared content for SSN, MRN/member-ID, DOB-like patterns, and common claim-ID prefixes before writing. A match routes the content to personal memory instead of shared. **Never put patient identifiers into `memory/`** — use the personal tier.
+Append, don't rewrite. Memory is a chronological log; corrections append with a date
+marker rather than editing the history out.
 
-## Adding a new project
+## Sensitive data
 
-The first `/save-memory <new-project>` call creates `memory/<new-project>/PROJECT.md` from `memory/TEMPLATE.md`. No need to bootstrap manually.
+Shared memory is committed to a public repository. Never put credentials, customer
+identifiers, or personal data of any kind into `memory/` — that content belongs in the
+personal tier, which lives outside the repo. When in doubt, personal.
 
 ## Conventions
 
-- One directory per project. Subprojects/tasks (e.g. `looker-platform/`) get their own dir with multi-file context.
-- `PROJECT.md` is the index. Other `.md` files in the directory are loaded too — split when one file gets unwieldy.
-- Append, don't rewrite. Memory is a chronological log; corrections append with a date marker.
-- Sub-agents working on a known project should call `/retrieve-memory <project>` (or read the files directly) before starting.
+- One directory per project. Subprojects get their own directory with multi-file context.
+- `PROJECT.md` is the index; other `.md` files in the directory load alongside it. Split
+  when one file gets unwieldy.
+- New projects start from [`TEMPLATE.md`](TEMPLATE.md).
+- Read the relevant project's memory before starting work on that project.

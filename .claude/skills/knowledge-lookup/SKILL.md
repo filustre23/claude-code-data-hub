@@ -1,4 +1,7 @@
-Find and load the right knowledge-bundle concepts for a topic (targeted retrieval — never bulk-loads the bundle).
+---
+name: knowledge-lookup
+description: "Find and load the right knowledge-bundle concepts for a topic (targeted retrieval — never bulk-loads the bundle)."
+---
 
 # knowledge-lookup
 

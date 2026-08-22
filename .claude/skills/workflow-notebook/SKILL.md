@@ -1,4 +1,7 @@
-Use when the user asks to create a new Jupyter notebook for an analysis topic — scaffolds warehouse connection cells and starter queries.
+---
+name: workflow-notebook
+description: "Use when the user asks to create a new Jupyter notebook for an analysis topic — scaffolds warehouse connection cells and starter queries."
+---
 
 ## Instructions
 

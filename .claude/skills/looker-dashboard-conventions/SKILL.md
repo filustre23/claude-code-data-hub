@@ -1,8 +1,10 @@
-Use when the user asks to build, create, edit, or copy a Looker dashboard, add or arrange tiles, add dashboard filters, set tile layout or geometry, add tile notes/descriptions, or do visual QA on a dashboard.
+---
+name: looker-dashboard-conventions
+description: "Use when the user asks to build, create, edit, or copy a Looker dashboard, add or arrange tiles, add dashboard filters, set tile layout or geometry, add tile notes/descriptions, or do visual QA on a dashboard."
+requires: [looker]
+---
 
 Apply Looker dashboard conventions when building or editing dashboards through the Looker MCP — tiles, dashboard filters, layout/geometry, visualization selection, conditional formatting, the collapsible tile-note "Description" pattern, and the build → data-verify → visual-QA workflow. Complements /looker-lookml-conventions (which covers LookML fields, not dashboards).
-
-requires: [looker]
 
 # Looker Dashboard Conventions
 

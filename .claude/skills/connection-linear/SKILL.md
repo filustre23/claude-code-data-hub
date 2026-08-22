@@ -1,6 +1,8 @@
-Use when the user asks to search, view, create, or update Linear issues, projects, or teams. Uses Linear's GraphQL API via `LINEAR_API_KEY`.
-
+---
+name: connection-linear
+description: "Use when the user asks to search, view, create, or update Linear issues, projects, or teams. Uses Linear's GraphQL API via `LINEAR_API_KEY`."
 requires: [linear]
+---
 
 ## Instructions
 

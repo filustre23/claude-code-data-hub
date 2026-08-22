@@ -1,6 +1,13 @@
 # Data Claude Hub
 
-Centralized Claude Code launchpad for data practitioners. Launch Claude from this repo and work on your projects via `additionalDirectories`.
+A Claude Code **skill hub** for data practitioners: 51 skills, a few safety hooks, and a
+routing table into a sibling knowledge bundle. Launch Claude from this repo and work on
+your own projects via `additionalDirectories`.
+
+There are no custom sub-agent definitions here. The session does the work itself — skills
+tell it *how*, the knowledge bundle tells it *what's true*, and Claude Code's built-in
+sub-agents (`Explore`, `Plan`, `general-purpose`) get spawned when a task needs broad
+research kept out of the main context. That is the whole architecture.
 
 ## Context Discipline
 
@@ -19,24 +26,25 @@ one-line skill descriptions. Everything else is a pointer.
   `semantic-layer/` marker) collapses to a `status: decommissioned` stub, so agents
   stop suggesting it at zero context cost.
 - **Skills are one-line ads until invoked.** At startup the model sees each skill's
-  name and first-line description only — that's why CI fails any `SKILL.md` that
-  doesn't open with a plain-text description. The body loads when the skill is
-  invoked, and heavier material lives in `references/` files inside the skill dir,
-  loaded later still (see `looker-*-conventions` for the pattern).
-- **Agents read in their own windows.** `AGENT.md` prompts never enter the main
-  session. Sub-agents do the file-dump work — reading schemas, logs, query results —
-  inside their own context and return conclusions, so a 50-file investigation costs
-  the main thread a paragraph (see Orchestration Flow below).
+  `name` and `description` frontmatter only — that's why CI fails any `SKILL.md` missing
+  them. The body loads when the skill is invoked, and heavier material lives in
+  `references/` files inside the skill directory, loaded later still (see
+  `looker-*-conventions` for the pattern).
+- **Fan-out happens in someone else's window.** When a question means sweeping fifty
+  files, the session delegates to a built-in `Explore` sub-agent, which reads in its own
+  context and returns a conclusion. A fifty-file investigation costs the main thread a
+  paragraph.
 - **Docs are pointers.** The Reference list in `CLAUDE.md` is plain paths, opened on
   demand — deliberately *not* `@`-imported, since `@`-imports load eagerly.
-- **Memory is opt-in.** `autoMemoryEnabled: false`; `/retrieve-memory <project>` loads
-  one project's file when you ask, not every project's history always.
-- **Hooks run out-of-band.** Session-start work (git pull, `uv sync`, init checks)
-  happens in shell; successful hook output goes to logs, not into the conversation.
+- **Memory is opt-in.** `autoMemoryEnabled: false`; a `SessionStart` hook counts available
+  project memories and reports the number. `/load-memory` loads the ones you pick, when
+  you ask.
+- **Hooks run out-of-band.** Session-start work (git pull, `uv sync`, init checks) happens
+  in shell; successful hook output goes to logs, not into the conversation.
 - **The statusline keeps you honest.** It shows context used/remaining, so bloat is
   visible the moment it starts instead of when the session degrades.
 
-The test of the design: ask one claims question and watch what loads — the index was
+The test of the design: ask one domain question and watch what loads — the index was
 already there, one domain index, one or two concepts. Everything else stayed on disk.
 
 ## How Knowledge Stays Current
@@ -131,247 +139,155 @@ keeps every wrong guess cheap. Authoring rules live in the bundle's
 3. Clone the knowledge bundle next to it: `git clone https://github.com/filustre23/data-team-knowledge ../data-team-knowledge` (see `docs/knowledge.md`)
 4. Launch `claude`
 5. Approve the shared hooks when prompted
-6. Run `/setup-init` — the interactive wizard will configure your project directories and service authentication (BigQuery, GitHub, Linear, Snowflake)
+6. Run `/setup-init` — the interactive wizard configures your project directories and
+   service authentication. `/setup-health-check` diagnoses everything at once later.
 
 ## Mental Model
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                                                                 │
 │   YOU (the human)                                               │
 │   $ claude                                                      │
-│                                                                 │
-└────────────────────────────────┬────────────────────────────────┘
-                                 │
-                                 ▼
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
 ┌─────────────────────────────────────────────────────────────────┐
+│   THE SESSION (main Claude)                                     │
 │                                                                 │
-│   AGENT (the main Claude session)                               │
-│                                                                 │
-│   This is what you're talking to. It reads CLAUDE.md,           │
-│   settings.json, and memory on startup. It has full access      │
-│   to tools (Read, Edit, Write, Bash, Glob, Grep, etc).          │
-│                                                                 │
-│   It can do work directly, or delegate to sub-agents.           │
-│                                                                 │
-└───────┬──────────────────────┬──────────────────────────────────┘
-        │                      │
-        │ spawns               │ invokes directly
-        ▼                      ▼
-┌─────────────────────┐    ┌──────────────────────────────────────────┐
-│                     │    │                                          │
-│  SUB-AGENTS         │    │  SKILLS (slash commands)                 │
-│                     │    │                                          │
-│  .claude/agents/    │    │  .claude/skills/*/SKILL.md               │
-│    */AGENT.md       │    │                                          │
-│                     │    │  The agent can invoke skills directly    │
-│  Autonomous         │    │  (e.g. /model-research) without needing  │
-│  workers that       │    │  a sub-agent for simple tasks.           │
-│  the agent          │    │                                          │
-│  delegates to.      │    └──────────────────────────────────────────┘
-│                     │
-│  Each has:          │
-│  • a name           │
-│  • a model          │
-│  • tools            │
-│  • a prompt         │
-│                     │
-└─────────┬───────────┘
-          │
-          │ sub-agents discover and use
-          ▼
-┌────────────────────────────────────────────────────────────────┐
-│                                                                │
-│  SKILLS (again — but now used by sub-agents)                   │
-│                                                                │
-│  .claude/skills/*/SKILL.md                                     │
-│                                                                │
-│  Sub-agents read this directory at runtime to find the right   │
-│  playbook for their task. Skills are reusable instructions     │
-│  that any sub-agent can follow.                                │
-│                                                                │
-└────────────────────────────────────────────────────────────────┘
+│   Reads CLAUDE.md, settings.json, and the knowledge index at    │
+│   startup. Routes each task to the right skill and the right    │
+│   knowledge concepts, and does the work directly.               │
+└──────┬────────────────┬─────────────────────┬───────────────────┘
+       │ invokes        │ reads on demand     │ spawns for fan-out
+       ▼                ▼                     ▼
+┌──────────────┐  ┌──────────────────┐  ┌──────────────────────┐
+│  SKILLS      │  │ KNOWLEDGE BUNDLE │  │ BUILT-IN SUB-AGENTS  │
+│              │  │                  │  │                      │
+│ .claude/     │  │ ../data-team-    │  │ Explore / Plan /     │
+│  skills/     │  │  knowledge/      │  │ general-purpose      │
+│  */SKILL.md  │  │                  │  │                      │
+│              │  │ Domain facts:    │  │ Read in their own    │
+│ Playbooks:   │  │ rules, models,   │  │ context, return a    │
+│ how to run a │  │ landmines,       │  │ conclusion — not a   │
+│ review, test │  │ glossary. Index  │  │ file dump.           │
+│ a model,     │  │ auto-loads;      │  │                      │
+│ query a      │  │ concepts load    │  │ No custom AGENT.md   │
+│ service.     │  │ per task.        │  │ definitions here.    │
+└──────────────┘  └──────────────────┘  └──────────────────────┘
 ```
 
-### Key Distinctions
+### Key distinctions
 
 ```
-Agent vs Sub-agent
-├── Agent = the main Claude session you're talking to
-└── Sub-agent = a spawned worker process with its own context
-    └── defined in .claude/agents/*/AGENT.md
-    └── has its own model, tools, and prompt
-    └── runs autonomously, returns results to the agent
+Skill vs Knowledge
+├── Skill     = HOW to do the work (a playbook, invocable as /command)
+└── Knowledge = WHAT is true about the domain (facts, rules, landmines)
 
-Sub-agent vs Skill
-├── Sub-agent = WHO does the work (an autonomous actor)
-└── Skill = HOW to do the work (a playbook / instructions)
-    └── a sub-agent reads a skill to know what steps to follow
-    └── skills are reusable across any sub-agent
-
-Sub-agent types vs Sub-agent definitions
-├── Types = built-in Claude Code types (general-purpose, Explore, Plan)
-│   └── determine the sub-agent's capabilities and tools
-└── Definitions = .claude/agents/*/AGENT.md files
-    └── provide domain knowledge, behavior, and specialized prompts
-    └── run on top of a type
+Session vs Built-in sub-agents
+├── Session   = the main Claude you're talking to; does most work itself
+└── Sub-agent = spawned for parallel research or isolated exploration,
+                using Claude Code's built-in types — never a custom definition
 ```
 
-### What Lives Where
+### What lives where
 
 ```
 .claude/
-├── agents/
-│   └── <name>/AGENT.md      ← Sub-agent definitions (discovered dynamically)
 ├── skills/
-│   └── <prefix>-<name>/SKILL.md  ← Skill definitions (slash commands)
-├── settings.json            ← Shared settings (hooks, statusLine)
-└── settings.local.json      ← Personal settings (additionalDirectories)
+│   └── <prefix>-<name>/SKILL.md   ← Skill definitions (slash commands)
+├── rules/                         ← Authoring conventions, path-scoped
+│   └── skills.md  hooks.md  memory.md
+├── settings.json                  ← Shared settings (hooks, statusLine)
+└── settings.local.json            ← Personal settings (additionalDirectories, env)
 
-memory/
-└── <project>/PROJECT.md     ← Shared project memory (committed)
-hooks/                       ← Hook scripts (uv_auto_add.sh)
+hooks/                             ← Safety and setup hooks
+config/                            ← Local connection config (gitignored)
+memory/<project>/PROJECT.md        ← Shared project memory (committed)
+mcp_servers/looker-mcp/            ← In-repo Looker MCP server
+scripts/                           ← Helpers the skills shell out to
+docs/                              ← knowledge.md, services.md, mcp.md
 
-../data-team-knowledge/      ← Sibling repo: domain knowledge (OKF bundle).
-                               CLAUDE.md @-imports its index.md at session start;
-                               concepts load on demand. See docs/knowledge.md.
+../data-team-knowledge/            ← Sibling repo: domain knowledge (OKF bundle).
+                                     CLAUDE.md @-imports its index.md at session
+                                     start; concepts load on demand.
+$PERSONAL_MEMORY_DIR/              ← Personal memory, outside the repo
+~/.claude/skills/                  ← Your own personal skills
 ```
 
-## Orchestration Flow
+## The skills
 
-For complex or multi-step tasks, the agent uses orchestration:
+Every skill is a directory under `.claude/skills/` containing a `SKILL.md` with `name`
+and `description` frontmatter. The directory name is the slash command.
 
+| Prefix | What it covers |
+|---|---|
+| `connection-` (17) | External services: BigQuery, Snowflake, SQL Server, FHIR, S3, GitHub, GitLab, Linear, Looker, Atlassian, Zephyr, SharePoint, Smartsheet, Outlook, Teams, Power BI, Langfuse |
+| `model-` (8) | Transformation models: explain, document, research, scaffold, run, lineage, metrics, dev testing |
+| `data-` (4) | Query and explore: run a query, EDA, browse the catalog, check freshness |
+| `workflow-` (4) | PR/MR review, release notes, pipeline troubleshooting, notebook scaffolding |
+| `dbt-` (3) | dbt run/admin, plus the binding `dbt-sql-conventions` style guide |
+| `looker-` (2) | Binding LookML and dashboard conventions, applied through the Looker MCP |
+| `setup-` (2) | Interactive setup wizard, and a full environment health check |
+| `audit-` (2) | Audit a record's decision timeline from an SCD Type 2 history table — single and cohort |
+
+Plus standalone skills: `/knowledge-lookup`, `/load-memory`, `/tracker-lookup`,
+`/pipeline-health-check`, `/review-data-change`, `/mcp-gateway-develop`,
+`/cloudrun-ai-agent-new`, `/generate-ai-usage-report`, `/allow-globally`.
+
+A few are worth calling out because they encode a discipline rather than a procedure:
+
+- **`/audit-record-history`** — when a pipeline records a decision, the decision lives in
+  the history table and *nowhere else*. Every other column that looks like a reason is an
+  upstream signal, and they routinely disagree. The skill forces the two apart in the
+  output so nobody conflates them again.
+- **`/review-data-change`** — an end-to-end change review producing a diff, a row-count
+  delta, a downstream impact map, and a verdict, with a cleanup manifest written *before*
+  any temp resource is created so a mid-run failure doesn't leak.
+- **`/model-test-dev`** — read prod sources, write to a dev project under a branch-scoped
+  prefix. Shipping is merging, never a local run.
+- **`/pipeline-health-check`** — read-only. Reports status, never fixes anything, and
+  treats "no runs today" as a finding, because silence is not health.
+
+## How tasks flow
+
+**Simple** — *"explain the orders model"*: the session matches `/model-explain`, detects
+dbt and your warehouse from `profiles.yml`, reads the model and its upstream refs, and
+returns a plain-English explanation.
+
+**Direct** — *"revenue by month for the last 12 months"*: the session detects the
+warehouse, reads schemas to find the right tables, writes and runs the SQL, and returns
+results plus the query for reuse.
+
+**Complex** — *"the orders model hasn't refreshed in 3 days, figure out why and fix it"*:
+the session plans the work, runs `/data-check-freshness`,
+`/workflow-troubleshoot-pipeline`, and `/model-research` in parallel via built-in
+`Explore` sub-agents where the research is broad, applies the fix with the diagnosis in
+hand, and reports the root cause, what changed, and a verification checklist.
+
+Domain-heavy tasks additionally pull the relevant knowledge-bundle concepts before
+touching decisioning logic.
+
+## Safety
+
+Three hooks enforce what documentation alone can't:
+
+- `bash_safety_guard.sh` (`PreToolUse`) blocks force pushes, hard resets, recursive cloud
+  deletes, and destructive DDL that doesn't explicitly name a non-prod target.
+- `block_analysis_writes.sh` (`PreToolUse`) keeps reports, CSVs, and logs out of this repo
+  — analysis belongs in your own directory.
+- `check_no_secrets.sh` runs as a pre-commit hook, and CI repeats the scan.
+
+Nothing in this repo holds a credential. Skills read them from your own CLI session, your
+environment, or a secret manager that authorizes you specifically — so access control
+lives in the service's IAM, not in a file. See `docs/services.md`.
+
+## Contributing
+
+Skills are the point of this repo — a new one is a directory and a `SKILL.md`. Read
+`.claude/rules/skills.md` first; it auto-applies when you edit anything under
+`.claude/skills/`. CI validates frontmatter, service declarations, and shell scripts:
+
+```bash
+bash tests/test_frontmatter.sh
+bash tests/test_integrity.sh
 ```
-You → Agent → spawns leader sub-agent
-                → leader creates plan
-                → agent presents plan to you
-                → you approve
-                → agent spawns worker sub-agents (parallel/sequential)
-                → each worker discovers its own skill
-                → agent spawns results-reporter sub-agent
-                → compiled results → you
-```
-
-For simple tasks, the agent skips orchestration:
-
-```
-You → Agent → invokes skill directly (or spawns 1 sub-agent) → response
-```
-
-## Examples
-
-### Simple Task (skips orchestration)
-
-> **User**: "research the patient_model in ehr-source"
-
-```
-User: "research the patient_model in ehr-source"
-  │
-  ▼
-Agent loads memory/ehr-source/PROJECT.md for project context
-  → reads .claude/skills/
-  → matches /model-research
-  → auto-detects dbt + BigQuery from profiles.yml
-  → reads patient_model.sql + schema.yml + upstream refs
-  │
-  ▼
-User gets structured model briefing:
-  "patient_model is a core model in prod/models/core/ that
-   consolidates the EHR platform patient demographics, insurance,
-   and clinical history into a single analytics-ready table
-   in the your-gcp-project BigQuery project..."
-```
-
-### Direct Work (agent does it itself)
-
-> **User**: "show me claim counts by encounter type for tenant_a"
-
-```
-User: "claim counts by encounter type for tenant_a"
-  │
-  ▼
-Agent loads memory/ehr-source/PROJECT.md
-  → detects BigQuery your-gcp-project project, tenant_a target
-  → reads model schemas to find encounter/claim tables
-  → writes and runs SQL against tenant_a_staging via bq CLI
-  │
-  ▼
-User gets formatted results + the SQL for future use
-```
-
-### Complex Task (full orchestration)
-
-> **User**: "the tenant_a daily incremental run failed, figure out why and fix it"
-
-```
-User: "tenant_a daily incremental failed, fix it"
-  │
-  ▼
-Agent loads memory/ehr-source/PROJECT.md
-  → recognizes this is complex (research + action) → spawns leader sub-agent
-
-━━━ STEP 1: LEADER (init) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Leader classifies as Hybrid, creates execution plan:
-
-  ## Execution Plan
-  **Type**: Hybrid
-  **Estimated sub-agents**: 4
-
-  ### Phase 1: Diagnose [parallel]
-  ├── Sub-agent 1.1: Freshness Check
-  │   Type: Explore — check table freshness on tenant_a_staging.__TABLES__
-  │
-  ├── Sub-agent 1.2: GHA Troubleshooting
-  │   Type: Explore — diagnose latest failure with gh run view --log-failed
-  │
-  └── Sub-agent 1.3: Model Research
-      Type: Explore — research affected models in prod/models/
-
-  ### Phase 2: Fix [sequential, depends on Phase 1]
-  └── Sub-agent 2.1: Apply Fix
-      Type: general-purpose — fix root cause
-
-  ### Rollback Strategy
-  - git checkout modified files if the fix makes things worse
-
-Agent presents plan → User approves
-
-━━━ STEP 2: EXECUTE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Phase 1 runs in parallel:
-  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
-  │ /data-check-    │ │ /workflow-      │ │ /model-research │
-  │  freshness      │ │  troubleshoot-  │ │                 │
-  │ Queries         │ │  pipeline       │ │ Reads models in │
-  │ tenant_a_       │ │ gh run view     │ │ prod/models/    │
-  │ staging tables  │ │ --log-failed    │ │ core/ staging/  │
-  │ for staleness   │ │ finds error     │ │ int/ production │
-  └────────┬────────┘ └────────┬────────┘ └────────┬────────┘
-           │                   │                   │
-           └───────────────────┼───────────────────┘
-                               ▼
-Phase 2 runs sequentially:
-  Sub-agent 2.1 reads Phase 1 results
-  → Root cause: NULL handling bug in int_patient_level_conditions
-  → Fixes the SQL, compiles with:
-    dbt compile --select int_patient_level_conditions
-    --target tenant_a --vars '{"context_id_filter": 67890}'
-
-━━━ STEP 3: RESULTS REPORTER (done) ━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-  ## Research Summary
-  - tenant_a daily incremental failed at int_patient_level_conditions
-  - Root cause: NULL handling on optional diagnosis field
-  - tenant_a_staging tables last updated during prior successful run
-
-  ## What Was Done
-  - [done] Fixed NULL coalesce in int_patient_level_conditions.sql
-  - [done] Compiled successfully against tenant_a target
-
-  ## Verification Checklist
-  - [ ] Re-run dbt: dbt run --select int_patient_level_conditions+ --target tenant_a
-  - [ ] Check downstream models refresh correctly
-  - [ ] Verify row counts in tenant_a_staging tables
-```
-

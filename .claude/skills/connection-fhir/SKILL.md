@@ -1,6 +1,8 @@
-Use when the user asks to search, read, or pull resources from the GCP Healthcare API FHIR Store. Uses `curl` + `gcloud` auth.
-
+---
+name: connection-fhir
+description: "Use when the user asks to search, read, or pull resources from the GCP Healthcare API FHIR Store. Uses `curl` + `gcloud` auth."
 requires: [fhir]
+---
 
 ## Instructions
 

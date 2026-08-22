@@ -49,7 +49,7 @@ Or pick a subset. See `.mcp.json` for the full list and Anthropic's [MCP docs](h
 - `LOOKER_BASE_URL`, `LOOKER_CLIENT_ID`, `LOOKER_CLIENT_SECRET` env vars (OAuth client credentials from Looker admin).
 - Runs via `uv run --directory mcp_servers/looker-mcp looker-mcp`.
 
-**Used by**: `/connection-looker`, `/looker-dashboard-conventions`, and the `bi-developer` agent.
+**Used by**: `/connection-looker` and `/looker-dashboard-conventions`.
 
 ### `linear` — Linear MCP server
 

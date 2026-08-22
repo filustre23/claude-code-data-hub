@@ -1,4 +1,7 @@
-Use when the user asks what a transformation model does or wants it explained in plain English (e.g. "/model-explain fct_claims", "what does stg_members do?", "walk me through claims_enriched").
+---
+name: model-explain
+description: "Explain a transformation model in plain English."
+---
 
 Explain a transformation model in plain English.
 
@@ -8,21 +11,25 @@ Explain a transformation model in plain English.
 
 2. **Detect transformation framework** in the project directory:
    - `dbt_project.yml` → dbt (models are `.sql` files)
+   - `dataform.json` or `workflow_settings.yaml` → Dataform (models are `.sqlx` files)
 
 3. **Find the model file** by searching the models directory for files matching the name.
 
-4. **Read the model SQL** and its corresponding schema file — look for a matching entry
-   in `schema.yml` or `*.yml` in the same directory.
+4. **Read the model SQL/SQLX** and its corresponding schema file:
+   - dbt: look for matching entry in `schema.yml` or `*.yml` in the same directory
+   - Dataform: read the config block in the `.sqlx` file
 
-5. **Trace lineage** by following references (`{{ ref('...') }}` and
-   `{{ source('...') }}`) — build the upstream chain (what feeds into this model).
+5. **Trace lineage** by following references:
+   - dbt: `{{ ref('...') }}` and `{{ source('...') }}`
+   - Dataform: `${ref("...")}` and `${resolve("...")}`
+   - Build the upstream chain (what feeds into this model)
 
 6. **Output a structured explanation**:
    - **Purpose**: What the model does in plain language
    - **Layer**: Which layer it belongs to (staging, intermediate, core, etc.)
    - **Upstream models**: Direct parents with one-line descriptions
    - **Key columns**: Important columns and what they represent
-   - **Tests**: What quality checks are defined
+   - **Tests/Assertions**: What quality checks are defined
    - **Materialization**: How the model is built (table, view, incremental)
    - **Variables/Filtering**: Any dynamic variables or tenant filtering used
 

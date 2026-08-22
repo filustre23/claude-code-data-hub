@@ -1,4 +1,7 @@
-Use when a team member is new to this hub or asks how to configure their environment — interactively walks them through paths, credentials, and `.claude/settings.local.json`.
+---
+name: setup-init
+description: "Use when a team member is new to this hub or asks how to configure their environment — interactively walks them through paths, credentials, and `.claude/settings.local.json`."
+---
 
 ## Instructions
 

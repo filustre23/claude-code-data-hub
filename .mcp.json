@@ -46,7 +46,7 @@
         "LOOKER_CLIENT_ID": "${LOOKER_CLIENT_ID}",
         "LOOKER_CLIENT_SECRET": "${LOOKER_CLIENT_SECRET}"
       },
-      "description": "Custom Looker MCP server (in-repo at mcp_servers/looker-mcp). Full Looker API surface for dashboards, LookML, and queries. Used by /connection-looker and the bi-developer agent."
+      "description": "Custom Looker MCP server (in-repo at mcp_servers/looker-mcp). Full Looker API surface for dashboards, LookML, and queries. Used by /connection-looker."
     }
   }
 }

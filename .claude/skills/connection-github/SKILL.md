@@ -1,6 +1,8 @@
-Use when the user asks to view, create, comment on, or search GitHub repos, issues, PRs, or workflow runs. Uses the `gh` CLI.
-
+---
+name: connection-github
+description: "Use when the user asks to view, create, comment on, or search GitHub repos, issues, PRs, or workflow runs. Uses the `gh` CLI."
 requires: [github]
+---
 
 ## Instructions
 

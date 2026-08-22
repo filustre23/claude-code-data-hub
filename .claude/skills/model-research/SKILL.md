@@ -1,4 +1,7 @@
-Use when the user asks to investigate, understand, "tell me everything about" an existing dbt model, or just trace its lineage before working on it — KB context, upstream/downstream lineage, tests, git history, CI status. Lineage-only requests skip sub-agents 1 and 3.
+---
+name: model-research
+description: "Use when the user asks to investigate, understand, \"tell me everything about\" an existing dbt model, or just trace its lineage before working on it — KB context, upstream/downstream lineage, tests, git history, CI status. Lineage-only requests skip research tracks 1 and 3."
+---
 
 ## Instructions
 
@@ -10,9 +13,9 @@ Use when the user asks to investigate, understand, "tell me everything about" an
 3. **Find the model file** by searching the models directory for files matching the name.
 
 
-4. **Launch parallel sub-agents** to research the following areas simultaneously:
+4. **Research these tracks in parallel** — fan them out to built-in `Explore` sub-agents when the search is broad, so the file dumps stay out of the main session:
 
-### Sub-agent 1: Logic & Schema
+### Track 1: Logic & Schema
 - Read the model SQL and understand the transformation logic
 - Read the schema definition (dbt: `schema.yml` / `*.yml`)
 - List all columns with types, descriptions, and any transformations applied
@@ -20,7 +23,7 @@ Use when the user asks to investigate, understand, "tell me everything about" an
 - Note any variables, filters, or conditional logic (e.g. tenant filtering, incremental predicates)
 - List all tests/assertions defined on this model
 
-### Sub-agent 2: Lineage & Dependencies
+### Track 2: Lineage & Dependencies
 - Trace **upstream lineage** recursively:
   - dbt: `{{ ref('...') }}` and `{{ source('...') }}`
   - Follow references until raw sources are reached
@@ -28,7 +31,7 @@ Use when the user asks to investigate, understand, "tell me everything about" an
 - Build the full DAG with layer labels (staging, intermediate, core, production)
 - For each connected model: name, file path, layer, one-line description
 
-### Sub-agent 3: History & Status
+### Track 3: History & Status
 - Run `git log` on the model file to get recent change history (last 10 commits)
 - Identify who last modified it and when
 - Check for open PRs or branches that touch this model
