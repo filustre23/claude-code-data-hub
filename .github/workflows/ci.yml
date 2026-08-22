@@ -18,6 +18,9 @@ jobs:
       - name: Validate hub integrity
         run: bash tests/test_integrity.sh
 
+      - name: Check skill-listing context budget
+        run: bash tests/test_listing_budget.sh
+
       - name: Lint shell scripts
         uses: ludeeus/action-shellcheck@master
         with:

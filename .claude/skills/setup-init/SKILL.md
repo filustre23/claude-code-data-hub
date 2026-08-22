@@ -1,6 +1,8 @@
 ---
 name: setup-init
 description: "Use when a team member is new to this hub or asks how to configure their environment — interactively walks them through paths, credentials, and `.claude/settings.local.json`."
+argument-hint: [service]
+disable-model-invocation: true
 ---
 
 ## Instructions

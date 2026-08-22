@@ -10,3 +10,6 @@ config/sqlserver_hosts.json
 
 __pycache__/
 *.pyc
+
+# skill-creator eval workspaces (results, not source)
+*-workspace/

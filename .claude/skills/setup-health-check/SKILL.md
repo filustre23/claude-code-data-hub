@@ -1,6 +1,8 @@
 ---
 name: setup-health-check
 description: "Diagnostic health check across hub and services."
+argument-hint: [service]
+allowed-tools: Bash(gcloud auth list*) Bash(gh auth status*) Bash(glab auth status*) Bash(bq ls *) Bash(uv sync*)
 ---
 
 Run a diagnostic health check across all hub components and external services. Reports status only — does not fix issues.

@@ -1,6 +1,8 @@
 ---
 name: allow-globally
 description: "Add a tool permission to ~/.claude/settings.json globally."
+argument-hint: [tool-permission]
+disable-model-invocation: true
 ---
 
 Add a tool permission pattern to `~/.claude/settings.json` so it's auto-allowed in all projects.

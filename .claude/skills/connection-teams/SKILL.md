@@ -1,6 +1,7 @@
 ---
 name: connection-teams
 description: "Read and send Teams chat messages via Microsoft Graph (delegated, own chats only)."
+argument-hint: [chat] [message]
 ---
 
 Read and send messages in the signed-in user's own Teams chats via the `teams` MCP server.

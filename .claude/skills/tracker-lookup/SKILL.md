@@ -1,7 +1,9 @@
 ---
 name: tracker-lookup
 description: "Cross-reference a set of warehouse ids against spreadsheet trackers (xlsx/Sheets), then write the reconciled result back to the warehouse with a coverage and reason breakdown."
+argument-hint: [sql-query] [tracker-dir]
 requires: [bigquery]
+disable-model-invocation: true
 ---
 
 # Tracker lookup

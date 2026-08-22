@@ -1,6 +1,7 @@
 ---
 name: dbt-admin
-description: "Use when the user asks for dbt operations beyond the daily inner-loop — seeds, snapshots, package deps, source freshness, or anything dbt Cloud (jobs, runs, artifacts, cancel). For compile/run/build/test, prefer `/dbt-run`."
+description: "dbt operations beyond the daily loop: seeds, snapshots, package deps, source freshness, and dbt Cloud jobs/runs/artifacts. For compile/run/build/test prefer /dbt-run."
+argument-hint: [action]
 requires: [bigquery]
 ---
 

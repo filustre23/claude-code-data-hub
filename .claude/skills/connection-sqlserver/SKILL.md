@@ -1,7 +1,9 @@
 ---
 name: connection-sqlserver
-description: "Query SQL Server via pymssql."
+description: "Query and explore SQL Server with pymssql — run SQL, list databases and tables, inspect schemas. Credentials route per user through Secret Manager; prod is read-only."
+argument-hint: [query|list-databases|list-tables|schema] [args]
 requires: [sqlserver]
+allowed-tools: Bash(uv run python scripts/sqlserver_query.py --action list-databases*) Bash(uv run python scripts/sqlserver_query.py --action list-tables*) Bash(uv run python scripts/sqlserver_query.py --action schema*)
 ---
 
 Query and explore SQL Server databases using `pymssql` with credentials from GCP Secret Manager.

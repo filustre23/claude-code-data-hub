@@ -1,6 +1,7 @@
 ---
 name: connection-powerbi
 description: "Read Power BI workspaces, reports, semantic models, datasources and run DAX via the Power BI REST API (delegated, own workspaces only)."
+argument-hint: [action] [workspace | dataset]
 requires: [powerbi]
 ---
 

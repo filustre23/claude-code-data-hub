@@ -1,6 +1,7 @@
 ---
 name: knowledge-lookup
 description: "Find and load the right knowledge-bundle concepts for a topic (targeted retrieval — never bulk-loads the bundle)."
+argument-hint: [topic]
 ---
 
 # knowledge-lookup

@@ -1,6 +1,7 @@
 ---
 name: model-document
 description: "Use when the user asks to document a model — generates the dbt schema YAML with column descriptions and starter tests."
+argument-hint: [model-name]
 ---
 
 ## Instructions

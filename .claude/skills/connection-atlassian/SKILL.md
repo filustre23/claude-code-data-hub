@@ -1,6 +1,7 @@
 ---
 name: connection-atlassian
-description: "Manage Jira issues and Confluence pages."
+description: "Read and manage Jira issues and Confluence pages — search, view, create, comment, transition. Use for any ticket or wiki lookup."
+argument-hint: [action] [issue-key | page]
 requires: [atlassian]
 ---
 

@@ -1,6 +1,11 @@
 ---
 name: model-research
-description: "Use when the user asks to investigate, understand, \"tell me everything about\" an existing dbt model, or just trace its lineage before working on it — KB context, upstream/downstream lineage, tests, git history, CI status. Lineage-only requests skip research tracks 1 and 3."
+description: "Research an existing dbt model end to end before working on it — logic, lineage, tests, git history, CI status. Use for \"tell me everything about\" or \"what does this model do\"."
+argument-hint: [model-name]
+context: fork
+agent: Explore
+background: false
+allowed-tools: Bash(dbt ls *) Bash(dbt compile *) Bash(git log *) Bash(git show *)
 ---
 
 ## Instructions

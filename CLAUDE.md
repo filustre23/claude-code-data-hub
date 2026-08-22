@@ -99,7 +99,7 @@ Preserve: the task list, file paths being modified, and warehouse routing decisi
 ## Commands
 
 - `uv add <package>` / `uv sync`
-- `bash tests/test_frontmatter.sh` / `bash tests/test_integrity.sh`
+- `bash tests/test_frontmatter.sh` / `bash tests/test_integrity.sh` / `bash tests/test_listing_budget.sh`
 
 ## Reference
 
@@ -109,4 +109,5 @@ eagerly at session start; the only eager import here is the knowledge index abov
 - `docs/knowledge.md` — the two-repo knowledge architecture (hub ↔ data-team-knowledge)
 - `docs/services.md` — external-service auth and the secrets policy
 - `docs/mcp.md` — MCP servers, why they're opt-in, and how to enable them
+- `docs/evals.md` — how to test that a skill triggers and produces the right output
 - `.claude/rules/` — authoring conventions for skills, hooks, and memory

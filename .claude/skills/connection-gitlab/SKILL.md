@@ -1,7 +1,9 @@
 ---
 name: connection-gitlab
-description: "Manage GitLab repos, MRs, pipelines via `glab`."
+description: "Work with GitLab via the glab CLI — merge requests, issues, pipelines, and repo metadata."
+argument-hint: [action] [args]
 requires: [gitlab]
+allowed-tools: Bash(glab mr view *) Bash(glab mr list *) Bash(glab mr diff *) Bash(glab issue view *) Bash(glab issue list *) Bash(glab ci view *) Bash(glab ci list *)
 ---
 
 Manage GitLab repositories, merge requests, pipelines, and issues using the `glab` CLI.

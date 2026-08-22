@@ -1,7 +1,9 @@
 ---
 name: connection-github
 description: "Use when the user asks to view, create, comment on, or search GitHub repos, issues, PRs, or workflow runs. Uses the `gh` CLI."
+argument-hint: [action] [args]
 requires: [github]
+allowed-tools: Bash(gh pr view *) Bash(gh pr list *) Bash(gh pr diff *) Bash(gh issue view *) Bash(gh issue list *) Bash(gh run view *) Bash(gh run list *) Bash(gh repo view *)
 ---
 
 ## Instructions

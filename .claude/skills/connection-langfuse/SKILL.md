@@ -1,6 +1,7 @@
 ---
 name: connection-langfuse
 description: "Inspect Langfuse LLM observability: traces, scores, prompts, datasets, evaluators."
+argument-hint: [traces|prompts|datasets] [args]
 ---
 
 Access a self-hosted Langfuse instance (LLM observability + prompt/dataset/eval management)

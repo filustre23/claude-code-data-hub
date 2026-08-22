@@ -1,7 +1,9 @@
 ---
 name: data-eda
 description: "Use when the user asks to profile, explore, or characterize a table — distributions, nulls, cardinality, value ranges, date coverage."
+argument-hint: [table]
 requires: [bigquery]
+allowed-tools: Bash(bq query *)
 ---
 
 ## Instructions

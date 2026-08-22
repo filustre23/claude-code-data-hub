@@ -1,7 +1,9 @@
 ---
 name: generate-ai-usage-report
-description: "Monthly AI usage cost report."
+description: "Monthly AI spend report from the GCP billing export — cost per LLM model, per user, plus Workspace and workstation totals."
+argument-hint: [month]
 requires: [bigquery]
+disable-model-invocation: true
 ---
 
 Generate a monthly AI usage cost report broken down by LLM model, Google Workspace, and VS Code Workstation costs.

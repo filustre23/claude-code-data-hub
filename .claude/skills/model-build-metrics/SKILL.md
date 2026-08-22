@@ -1,6 +1,7 @@
 ---
 name: model-build-metrics
 description: "Use when the user asks to add metrics, semantic layer entries, or MetricFlow definitions for an existing model. Scaffolds from the model's columns."
+argument-hint: [model-name]
 ---
 
 ## Instructions

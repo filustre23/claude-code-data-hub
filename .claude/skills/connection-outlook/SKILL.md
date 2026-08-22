@@ -1,6 +1,7 @@
 ---
 name: connection-outlook
 description: "Read and search Outlook via Microsoft Graph (delegated, own mailbox only)."
+argument-hint: [search-query]
 ---
 
 Read and search the signed-in user's own Outlook mailbox via the `outlook` MCP server.

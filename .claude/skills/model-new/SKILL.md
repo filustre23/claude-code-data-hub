@@ -1,6 +1,7 @@
 ---
 name: model-new
 description: "Use when the user asks to create or scaffold a new dbt model in any layer (staging, intermediate, core, mart)."
+argument-hint: [layer] [model-name]
 ---
 
 ## Instructions
