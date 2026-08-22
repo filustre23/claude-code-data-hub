@@ -1,8 +1,10 @@
-Use when the user asks to inspect BigQuery datasets, list tables, view schemas, or perform admin operations via `bq`. For ad-hoc SELECT queries, prefer `/data-run-query`.
+---
+name: connection-bigquery
+description: "Use when the user asks to inspect BigQuery datasets, list tables, view schemas, or perform admin operations via `bq`. For ad-hoc SELECT queries, prefer `/data-run-query`."
+requires: [bigquery]
+---
 
 Query, explore, and manage BigQuery datasets using the `bq` CLI.
-
-requires: [bigquery]
 
 ## Instructions
 

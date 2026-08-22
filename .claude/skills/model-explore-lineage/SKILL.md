@@ -1,4 +1,7 @@
-Use when the user asks to trace a model's upstream/downstream lineage, dependencies, or blast radius (e.g. "/model-explore-lineage fct_claims", "what feeds claims_enriched?", "what breaks downstream if I change this?").
+---
+name: model-explore-lineage
+description: "Trace a model's upstream and downstream lineage."
+---
 
 Trace a model's full lineage — upstream and downstream.
 
@@ -8,14 +11,18 @@ Trace a model's full lineage — upstream and downstream.
 
 2. **Detect transformation framework** in the project directory:
    - `dbt_project.yml` → dbt
+   - `dataform.json` or `workflow_settings.yaml` → Dataform
 
 3. **Find the model file** by searching the models directory.
 
-4. **Trace upstream lineage** by recursively following references —
-   `{{ ref('...') }}` and `{{ source('...') }}` — until you reach raw sources.
+4. **Trace upstream lineage** by recursively following references:
+   - dbt: `{{ ref('...') }}` and `{{ source('...') }}`
+   - Dataform: `${ref("...")}` and `${resolve("...")}`
+   - Follow each reference until you reach raw sources
 
-5. **Trace downstream lineage** by searching all model files for references to this
-   model: grep for `ref('<model_name>')`.
+5. **Trace downstream lineage** by searching all model files for references to this model:
+   - dbt: grep for `ref('<model_name>')`
+   - Dataform: grep for `ref("<model_name>")`
 
 6. **Build and display the DAG**:
    ```

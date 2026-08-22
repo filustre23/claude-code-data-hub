@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to config/sqlserver_hosts.json (gitignored) and fill in your instances. Prod should point at a read replica.",
+  "environments": {
+    "prod": "your-prod-read-replica.example.rds.amazonaws.com",
+    "dev": "your-dev-instance.example.rds.amazonaws.com",
+    "qa": "your-qa-instance.example.rds.amazonaws.com"
+  },
+  "restricted_principals": [
+    "limited.user@example.com"
+  ]
+}

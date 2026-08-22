@@ -1,8 +1,10 @@
-Use when the user asks to inspect Snowflake databases, list schemas, check warehouse usage, or run admin operations. For ad-hoc SELECT queries, prefer `/data-run-query`.
+---
+name: connection-snowflake
+description: "Use when the user asks to inspect Snowflake databases, list schemas, check warehouse usage, or run admin operations. For ad-hoc SELECT queries, prefer `/data-run-query`."
+requires: [snowflake]
+---
 
 Query, explore, and manage Snowflake databases using `snowsql` or Python `snowflake-connector-python`.
-
-requires: [snowflake]
 
 ## Instructions
 

@@ -1,6 +1,8 @@
-Use when the user asks "is this data fresh?", "when did X last update?", or wants a freshness audit across sources and models.
-
+---
+name: data-check-freshness
+description: "Use when the user asks \"is this data fresh?\", \"when did X last update?\", or wants a freshness audit across sources and models."
 requires: [bigquery]
+---
 
 ## Instructions
 

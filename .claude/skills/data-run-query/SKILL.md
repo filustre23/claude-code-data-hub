@@ -1,6 +1,8 @@
-Use when the user asks any question that needs a SQL answer against the warehouse — natural language or raw SQL, BigQuery or Snowflake (auto-detected). The default workhorse for data questions.
-
+---
+name: data-run-query
+description: "Use when the user asks any question that needs a SQL answer against the warehouse — natural language or raw SQL, BigQuery or Snowflake (auto-detected). The default workhorse for data questions."
 requires: [bigquery]
+---
 
 ## Instructions
 

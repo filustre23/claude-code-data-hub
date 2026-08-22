@@ -1,4 +1,7 @@
-Use when the user asks why a CI/CD pipeline failed, wants triage on the latest run, or needs help fixing a deploy. Pulls matching runbooks/post-mortems from the KB.
+---
+name: workflow-troubleshoot-pipeline
+description: "Use when the user asks why a CI/CD pipeline failed, wants triage on the latest run, or needs help fixing a deploy. Pulls matching runbooks/post-mortems from the KB."
+---
 
 ## Instructions
 

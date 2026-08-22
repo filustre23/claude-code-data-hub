@@ -1,8 +1,10 @@
-Use when the user asks to add a dimension, add a measure, write a LookML view, create a dimension_group, write a ratio measure, or modify any .view.lkml or .model.lkml file.
+---
+name: looker-lookml-conventions
+description: "Use when the user asks to add a dimension, add a measure, write a LookML view, create a dimension_group, write a ratio measure, or modify any .view.lkml or .model.lkml file."
+requires: [looker]
+---
 
 Apply LookML best practices when writing or reviewing LookML fields, dimensions, measures, dimension_groups, explores, and joins in your LookML repository.
-
-requires: [looker]
 
 # LookML Conventions
 

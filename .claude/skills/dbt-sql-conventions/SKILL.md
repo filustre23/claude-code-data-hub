@@ -1,4 +1,7 @@
-Use whenever writing, reviewing, or scaffolding dbt models or analytics SQL — the binding SQL/dbt conventions (layers, naming, style, testing). Mandatory for the analytics-engineer agent; load BEFORE writing the first line of SQL.
+---
+name: dbt-sql-conventions
+description: "Use whenever writing, reviewing, or scaffolding dbt models or analytics SQL — the binding SQL/dbt conventions (layers, naming, style, testing). Binding, not advisory; load BEFORE writing the first line of SQL."
+---
 
 # dbt-sql-conventions
 

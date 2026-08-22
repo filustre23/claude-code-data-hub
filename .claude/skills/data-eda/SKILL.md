@@ -1,6 +1,8 @@
-Use when the user asks to profile, explore, or characterize a table — distributions, nulls, cardinality, value ranges, date coverage.
-
+---
+name: data-eda
+description: "Use when the user asks to profile, explore, or characterize a table — distributions, nulls, cardinality, value ranges, date coverage."
 requires: [bigquery]
+---
 
 ## Instructions
 

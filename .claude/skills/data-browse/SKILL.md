@@ -1,6 +1,8 @@
-Use when the user asks "what tenants/datasets/tables exist?", "show me the schema", or wants to discover what's available in the catalog. Reads `catalog/<tenant>.yml`.
-
+---
+name: data-browse
+description: "Use when the user asks \"what tenants/datasets/tables exist?\", \"show me the schema\", or wants to discover what's available in the catalog. Reads `catalog/<tenant>.yml`."
 requires: [bigquery]
+---
 
 ## Instructions
 

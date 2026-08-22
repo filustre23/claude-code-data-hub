@@ -1,4 +1,7 @@
-Use when the user asks to document a model — generates the dbt schema YAML with column descriptions and starter tests.
+---
+name: model-document
+description: "Use when the user asks to document a model — generates the dbt schema YAML with column descriptions and starter tests."
+---
 
 ## Instructions
 

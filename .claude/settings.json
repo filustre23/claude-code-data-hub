@@ -30,6 +30,12 @@
             "command": "uv sync",
             "timeout": 60,
             "statusMessage": "Syncing uv environment..."
+          },
+          {
+            "type": "command",
+            "command": "bash hooks/memory_prompt.sh",
+            "timeout": 10,
+            "statusMessage": "Checking project memory..."
           }
         ]
       }
@@ -73,18 +79,6 @@
             "command": "bash hooks/block_analysis_writes.sh",
             "timeout": 5,
             "statusMessage": "Checking file write location..."
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash hooks/memory_consolidate.sh",
-            "timeout": 20,
-            "statusMessage": "Proposing memory updates..."
           }
         ]
       }

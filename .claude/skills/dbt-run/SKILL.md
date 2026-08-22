@@ -1,6 +1,8 @@
-Use when the user asks to compile, run, build, or test dbt models — the daily inner-loop. For deps/seed/snapshot/source-freshness or dbt Cloud job ops, prefer `/dbt-admin`.
-
+---
+name: dbt-run
+description: "Use when the user asks to compile, run, build, or test dbt models — the daily inner-loop. For deps/seed/snapshot/source-freshness or dbt Cloud job ops, prefer `/dbt-admin`."
 requires: [bigquery]
+---
 
 ## Instructions
 

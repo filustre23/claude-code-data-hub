@@ -1,6 +1,12 @@
 # CLAUDE.md
 
-Centralized hub for the data team's Claude Code agents, skills, and hooks. Python 3.13 + `uv`.
+A skill hub for data work in Claude Code: 51 skills, a handful of safety hooks, and a
+routing table into a sibling knowledge bundle. Python 3.13 + `uv`.
+
+**The session does the work itself.** There are no custom sub-agent definitions in this
+repo — conventions live in skills, domain facts live in the knowledge bundle, and Claude
+Code's built-in sub-agents (`Explore`, `Plan`, `general-purpose`) handle broad research
+when a task needs file-dump work kept out of the main context.
 
 ## Setup
 
@@ -35,55 +41,72 @@ Optional: add `catalog/<tenant>.yml` files with structural metadata (GCP project
 ## Auto-Detection
 
 - **Tenant**: `catalog/<tenant>.yml`
-- **Transformation**: `dbt_project.yml`
-- **Warehouse**: `bigquery` / `snowflake` from `profiles.yml` (migrating Snowflake → BigQuery)
-- **CI/CD**: `.github/workflows/`
-
-## Agents
-
-`leader` (orchestrator), `results-reporter` (synthesizer), `error-coordinator` (rollback owner), plus domain specialists (`data-engineer`, `data-scientist`, `analytics-engineer`, `data-analyst`, `bi-developer`). See `docs/orchestration.md` for the orchestration protocol.
+- **Transformation**: `dbt_project.yml`, or `dataform.json` / `workflow_settings.yaml`
+- **Warehouse**: `bigquery` / `snowflake` from `profiles.yml`
+- **CI/CD**: `.github/workflows/`, `.gitlab-ci.yml`
 
 ## Skills
 
-28 skills in `.claude/skills/`, prefixed by domain (`connection-`, `data-`, `dbt-`, `looker-`, `model-`, `setup-`, `workflow-`). Plus `/knowledge-lookup`, `/retrieve-memory`, and `/save-memory`. See `docs/skills.md`. Conventions skills (`dbt-sql-conventions`, `looker-*-conventions`) are binding for the matching agents — the analytics-engineer preloads `dbt-sql-conventions` via its `skills` frontmatter.
+51 skills in `.claude/skills/`, one directory each, invocable as `/<name>`. Prefixes group
+them by domain: `connection-` (17 external services), `model-` (8), `data-` and
+`workflow-` (4 each), `dbt-` (3), `setup-` and `looker-` (2 each), `audit-` (2), plus
+standalone skills like `/knowledge-lookup`, `/load-memory`, `/tracker-lookup`,
+`/pipeline-health-check`, and `/review-data-change`.
+
+Authoring conventions are in `.claude/rules/skills.md` (auto-applies when editing
+`.claude/skills/**`). Conventions skills — `dbt-sql-conventions`, `looker-*-conventions` —
+are **binding style guides**, not optional helpers: load the matching one before writing
+or reviewing SQL or LookML.
 
 ## Memory
 
-Two-tier (personal + shared). `/retrieve-memory <project>` and `/save-memory <project>`. SessionEnd hook proposes append-only diffs. See `docs/memory.md`.
+Two-tier: shared (`memory/<project>/PROJECT.md`, committed) and personal
+(`$PERSONAL_MEMORY_DIR`, default `~/Documents/memory`, outside the repo). Opt-in — a
+`SessionStart` hook counts what's available and reports the number; `/load-memory` loads
+what you pick. Never write credentials or personal data into shared memory. See
+`.claude/rules/memory.md` and `memory/README.md`.
 
 ## Output Policy
 
-**Analysis output (reports, CSVs, logs) must NOT be written to this repo.** Write to
+**Analysis output (reports, CSVs, logs) must not be written to this repo.** Write to
 `~/Documents/analysis/<project>/` or `/tmp/`. A `PreToolUse` hook
 (`hooks/block_analysis_writes.sh`) blocks `validation_*`, `*_report.*`, `*_results.*`,
-`analysis_*`, `*.log` in this repo.
+`analysis_*`, and `*.log` here.
+
+## Write Safety
+
+- **Prod is read-only** unless the user clearly intends a change. Run
+  `INSERT`/`UPDATE`/`DELETE`/`CREATE`/`ALTER`/`DROP`/`TRUNCATE` only against a non-prod
+  environment, named explicitly by the user — never inferred.
+- Local transformation runs read prod sources but **write to a dev project under a
+  branch-scoped prefix** (`/model-test-dev`). Prod is built by CI on merge, never by a
+  local run.
+- `hooks/bash_safety_guard.sh` blocks force pushes, hard resets, recursive cloud deletes,
+  and destructive DDL that doesn't name a non-prod target.
+- `hooks/block_prod_ddl.sh` additionally guards the named production datasets listed in
+  the script, and blocks a bare `DELETE FROM` with no `WHERE`. Add your prod datasets
+  there.
 
 ## Bash Timeout
 
-Use `timeout: 600000` (10 min) for any DB query or data export (`bq query`, `dbt run`,
-query scripts).
+Use `timeout: 600000` (10 min) for any warehouse query, data export, or model build.
 
 ## Compaction
 
 Preserve: the task list, file paths being modified, and warehouse routing decisions
 (BigQuery vs Snowflake, and which tenant/dataset).
 
-## External Services
-
-See `docs/external-services.md` for auth and MCP server setup.
-
 ## Commands
 
-- `uv add <package>` — add dependency
-- `uv sync` — sync env
+- `uv add <package>` / `uv sync`
+- `bash tests/test_frontmatter.sh` / `bash tests/test_integrity.sh`
 
 ## Reference
 
 Open these on demand — they are deliberately **not** `@`-imported (`@`-imports load
 eagerly at session start; the only eager import here is the knowledge index above):
 
-- `docs/orchestration.md` — sub-agent protocol, leader/reporter/error-coordinator
 - `docs/knowledge.md` — the two-repo knowledge architecture (hub ↔ data-team-knowledge)
-- `docs/skills.md` — skill discovery and prefix conventions
-- `docs/memory.md` — two-tier memory model, consolidation hook
-- `docs/external-services.md` — auth + MCP servers
+- `docs/services.md` — external-service auth and the secrets policy
+- `docs/mcp.md` — MCP servers, why they're opt-in, and how to enable them
+- `.claude/rules/` — authoring conventions for skills, hooks, and memory

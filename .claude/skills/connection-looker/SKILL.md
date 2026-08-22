@@ -1,8 +1,10 @@
-Use when the user asks to inspect, query, or update Looker dashboards, looks, or queries via the Looker API.
+---
+name: connection-looker
+description: "Use when the user asks to inspect, query, or update Looker dashboards, looks, or queries via the Looker API."
+requires: [looker]
+---
 
 Inspect, query, and update Looker dashboards, looks, and queries using the `mcp__looker__*` tools.
-
-requires: [looker]
 
 ## Instructions
 
@@ -51,7 +53,7 @@ requires: [looker]
 
 ## Auth setup
 
-The Looker MCP authenticates with OAuth patient credentials read from three env vars. They must be present in the shell that launched Claude Code (`.mcp.json` interpolates `${VAR}` from the parent env at startup):
+The Looker MCP authenticates with OAuth client credentials read from three env vars. They must be present in the shell that launched Claude Code (`.mcp.json` interpolates `${VAR}` from the parent env at startup):
 
 ```bash
 export LOOKER_BASE_URL="https://your-instance.cloud.looker.com"

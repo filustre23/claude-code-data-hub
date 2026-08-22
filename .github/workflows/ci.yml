@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate agent frontmatter and skill structure
+      - name: Validate skill frontmatter
         run: bash tests/test_frontmatter.sh
 
-      - name: Validate ecosystem integrity
+      - name: Validate hub integrity
         run: bash tests/test_integrity.sh
 
       - name: Lint shell scripts
